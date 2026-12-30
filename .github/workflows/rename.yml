@@ -1,0 +1,17 @@
+name: Rename file to index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file
+        run: |
+          git mv yunibasarujiu-lao-xie-hui-homupezi-motukuatupu.html index.html
+          git config user.name "universal-ea"
+          git config user.email "universal-ea@users.noreply.github.com"
+          git commit -m "Rename HTML file to index.html"
+          git push
